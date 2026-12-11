@@ -10,8 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
-<link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
-  
+
   <script>
     tailwind.config = {
       theme: {
@@ -159,7 +158,7 @@
           </h2>
 
           <p class="text-stone-200 text-base sm:text-lg max-w-md mx-auto leading-relaxed mb-7">
-            Test your festive knowledge across 20 fun holiday questions!
+            Test your festive knowledge across 12 fun holiday questions!
           </p>
 
           <button
@@ -256,7 +255,7 @@
             <div class="text-xs uppercase tracking-widest text-stone-400 font-bold mb-1">Final Score</div>
             <div class="flex items-baseline justify-center gap-2">
               <span id="final-score" class="font-serifDisplay text-5xl sm:text-6xl font-extrabold text-white">0</span>
-              <span class="text-2xl sm:text-3xl font-bold text-gold-400">/ 20</span>
+              <span class="text-2xl sm:text-3xl font-bold text-gold-400">/ 12</span>
             </div>
             <div id="final-percentage" class="mt-2 inline-block px-3 py-0.5 rounded-full bg-pine-800 text-gold-300 text-xs sm:text-sm font-bold">
               0% Accuracy
@@ -288,7 +287,7 @@
   <script>
     /**
      * ============================================================================
-     * CHRISTMAS TRIVIA DATASET (20 Questions)
+     * CHRISTMAS TRIVIA DATASET (12 Questions)
      * ============================================================================
      */
     const TRIVIA_DATA = [
@@ -305,25 +304,13 @@
         note: "Tinsel was originally made from real silver, which gave it a beautiful reflective shine. Later, cheaper materials replaced silver."
       },
       {
-        question: "In which country was the first commercially produced Christmas card created?",
-        type: "multiple",
-        options: [
-          "Germany",
-          "France",
-          "England",
-          "The USA"
-        ],
-        correctAnswer: "England",
-        note: "The first commercial Christmas card was commissioned by Sir Henry Cole and designed by John Callcott Horsley in 1843."
-      },
-      {
         question: "Which country gives the Christmas tree displayed in London's Trafalgar Square every year?",
         type: "multiple",
         options: [
-          "Denmark",
-          "Sweden",
-          "Finland",
-          "Norway"
+          "Norway",
+          "Japan",
+          "Mexico",
+          "New Zealand"
         ],
         correctAnswer: "Norway",
         note: "The tree is a gift from Oslo to London in recognition of Britain's support for Norway during World War II. This tradition dates back to 1947."
@@ -344,34 +331,22 @@
         question: "In which country is Christmas Eve traditionally associated with roller skating to church?",
         type: "multiple",
         options: [
-          "Brazil",
-          "Mexico",
           "Venezuela",
-          "Colombia"
+          "Iceland",
+          "Poland",
+          "Australia"
         ],
         correctAnswer: "Venezuela",
         note: "In Caracas, a popular Christmas tradition involves roller skating to early morning church services. Some streets have even been closed to traffic to make the journey safer."
-      },
-      {
-        question: "What is the name of the Icelandic Christmas characters who visit children during the 13 nights before Christmas?",
-        type: "multiple",
-        options: [
-          "Snow Trolls",
-          "Yule Lads",
-          "Winter Elves",
-          "Christmas Gnomes"
-        ],
-        correctAnswer: "Yule Lads",
-        note: "There are 13 of them, and each has a different personality and mischievous habit. Children leave shoes on windowsills, hoping to receive small gifts from the well-behaved characters."
       },
       {
         question: "In which country do some people decorate banana and mango trees instead of traditional fir trees at Christmas?",
         type: "multiple",
         options: [
           "India",
-          "Canada",
-          "Norway",
-          "Poland"
+          "Sri Lanka",
+          "Bangladesh",
+          "Philippines"
         ],
         correctAnswer: "India",
         note: "In some parts of India, particularly in regions where these trees are common, people decorate banana and mango trees as part of their Christmas celebrations."
@@ -399,37 +374,13 @@
         note: "James Lord Pierpont published the song in 1857 under the title One Horse Open Sleigh. It was associated with Thanksgiving celebrations before becoming a Christmas favourite."
       },
       {
-        question: "In Home Alone, where are the McCallisters travelling when they accidentally leave Kevin behind?",
-        type: "multiple",
-        options: [
-          "London",
-          "Rome",
-          "Paris",
-          "New York"
-        ],
-        correctAnswer: "Paris",
-        note: "The family is travelling to Paris for Christmas when they accidentally leave Kevin at home. The film became one of the most iconic Christmas comedies of all time."
-      },
-      {
-        question: "Which English leader famously banned Christmas celebrations in the 17th century?",
-        type: "multiple",
-        options: [
-          "Henry VIII",
-          "Oliver Cromwell",
-          "Charles I",
-          "Richard III"
-        ],
-        correctAnswer: "Oliver Cromwell",
-        note: "During the 1640s, the Puritan-controlled Parliament banned Christmas celebrations in England because they considered them too extravagant and associated with excessive drinking and feasting."
-      },
-      {
         question: "What was the original purpose of mistletoe in ancient European traditions?",
         type: "multiple",
         options: [
-          "To decorate soldiers' weapons",
-          "To protect homes from storms",
+          "To ward off evil spirits and negative energy",
           "To symbolise fertility and good fortune",
-          "To predict the weather"
+          "To celebrate the winter solstice and the return of longer days",
+          "To bring prosperity to newly married couples"
         ],
         correctAnswer: "To symbolise fertility and good fortune",
         note: "Mistletoe was considered a sacred plant in several ancient European cultures. Its association with kissing developed much later, particularly in Britain."
@@ -457,16 +408,6 @@
         note: "In 19th-century Germany, people made artificial Christmas trees from dyed goose feathers attached to wire branches. They were partly developed as an alternative to cutting down natural trees."
       },
       {
-        question: "Coca-Cola invented the red-and-white Santa Claus outfit.",
-        type: "boolean",
-        options: [
-          "True",
-          "False"
-        ],
-        correctAnswer: "False",
-        note: "Santa Claus had been depicted wearing red clothing long before Coca-Cola's famous advertising campaigns. However, the company's illustrations from the 1930s helped popularise the familiar modern image of Santa."
-      },
-      {
         question: "What do people traditionally exchange on Christmas Eve in Iceland?",
         type: "multiple",
         options: [
@@ -479,18 +420,6 @@
         note: "This tradition is called Jólabókaflóð, meaning the Christmas Book Flood. Families and friends exchange books on Christmas Eve and often spend the evening reading and enjoying chocolate."
       },
       {
-        question: "Who composed the famous Christmas ballet The Nutcracker?",
-        type: "multiple",
-        options: [
-          "Rimsky-Korsakov",
-          "Mussorgsky",
-          "Rachmaninoff",
-          "Tchaikovsky"
-        ],
-        correctAnswer: "Tchaikovsky",
-        note: "Tchaikovsky composed the ballet, which premiered in 1892. It tells the story of a young girl whose Christmas toy comes to life and takes her on a magical adventure."
-      },
-      {
         question: "What is the traditional name for the day after Christmas in the UK and several Commonwealth countries?",
         type: "multiple",
         options: [
@@ -501,28 +430,6 @@
         ],
         correctAnswer: "Boxing Day",
         note: "Celebrated on 26 December, Boxing Day is traditionally associated with giving gifts or money to servants and people in need. Today, it is also known for sporting events and major sales."
-      },
-      {
-        question: "What horned, demon-like creature from Alpine folklore punishes naughty children during the Christmas season, often accompanying Saint Nicholas?",
-        type: "multiple",
-        options: [
-          "Belsnickel",
-          "Krampus",
-          "Grýla",
-          "Black Peter"
-        ],
-        correctAnswer: "Krampus",
-        note: "Krampus is a frightening creature from Alpine folklore who punishes naughty children, while Saint Nicholas rewards the well-behaved ones. In some European towns, people celebrate with Krampus parades featuring elaborate costumes and terrifying masks."
-      },
-      {
-        question: "In Australia, Christmas takes place during the summer, so some people celebrate it with barbecues and beach visits.",
-        type: "boolean",
-        options: [
-          "True",
-          "False"
-        ],
-        correctAnswer: "True",
-        note: "December is a summer month in the Southern Hemisphere, and outdoor Christmas celebrations are common in Australia."
       }
     ];
 
