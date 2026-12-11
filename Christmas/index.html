@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Christmas Trivia</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Fonts: Cinzel Decorative for festive headings, Nunito & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+<link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            festive: ['"Cinzel Decorative"', '"Playfair Display"', 'serif'],
+            serifDisplay: ['"Playfair Display"', 'serif'],
+            sans: ['"Nunito"', 'sans-serif'],
+          },
+          colors: {
+            pine: {
+              950: '#071d14',
+              900: '#0b2b1e',
+              800: '#123e2c',
+              700: '#19543c',
+            },
+            cranberry: {
+              600: '#b91c1c',
+              700: '#991b1b',
+              800: '#7f1d1d',
+            },
+            gold: {
+              300: '#fde047',
+              400: '#facc15',
+              500: '#eab308',
+              600: '#ca8a04',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Crisp Winter White Background & Snowfall Canvas */
+    body {
+      background: radial-gradient(circle at top center, #ffffff 0%, #f1f5f9 60%, #e2e8f0 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Subtle festive frost pattern overlay */
+    .festive-pattern {
+      background-image: radial-gradient(rgba(153, 27, 27, 0.06) 1px, transparent 1px),
+                        radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+    }
+
+    /* Candy Cane Striped Progress Bar */
+    .candy-cane-bar {
+      background: repeating-linear-gradient(
+        -45deg,
+        #dc2626,
+        #dc2626 10px,
+        #fef2f2 10px,
+        #fef2f2 20px
+      );
+      transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Smooth Card Entrance */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-card-in {
+      animation: fadeSlideUp 0.35s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="font-sans text-stone-100 festive-pattern relative selection:bg-gold-400 selection:text-pine-950">
+
+  <!-- Full-screen Snowfall Canvas -->
+  <canvas id="snow-canvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+  <!-- Main Application Container -->
+  <div class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 py-3 sm:py-4 flex flex-col min-h-screen justify-between">
+
+    <!-- Top Header Bar -->
+    <header class="flex items-center justify-center sm:justify-between gap-2.5 mb-2.5">
+      <div class="flex items-center gap-2.5">
+        <!-- Little Christmas Tree SVG Icon -->
+        <div class="w-9 h-9 rounded-full bg-cranberry-700/90 border border-gold-400/50 flex items-center justify-center shadow-lg">
+          <svg class="w-6 h-6" viewBox="0 0 100 100" fill="none">
+            <rect x="43" y="78" width="14" height="14" rx="2" fill="#78350f"/>
+            <polygon points="50,14 23,43 77,43" fill="#22c55e"/>
+            <polygon points="50,29 18,61 82,61" fill="#16a34a"/>
+            <polygon points="50,45 13,78 87,78" fill="#15803d"/>
+            <polygon points="50,4 53,11 61,11 55,16 57,23 50,19 43,23 45,16 39,11 47,11" fill="#facc15"/>
+            <circle cx="42" cy="36" r="4" fill="#ef4444"/>
+            <circle cx="58" cy="52" r="4" fill="#38bdf8"/>
+            <circle cx="36" cy="68" r="4" fill="#facc15"/>
+            <circle cx="64" cy="69" r="4" fill="#ef4444"/>
+          </svg>
+        </div>
+        <h1 class="font-festive text-xl sm:text-2xl font-bold text-cranberry-700 tracking-wide drop-shadow-sm">
+          Christmas Trivia
+        </h1>
+      </div>
+    </header>
+
+    <!-- Main Dynamic View Area -->
+    <main id="app-container" class="flex-grow flex items-center justify-center">
+
+      <!-- ==================== 1. START SCREEN ==================== -->
+      <section id="start-screen" class="w-full animate-card-in">
+        <div class="relative bg-gradient-to-b from-pine-800/95 to-pine-900/95 backdrop-blur-md border-2 border-gold-400/40 rounded-3xl p-7 sm:p-11 shadow-2xl text-center overflow-hidden">
+          <!-- Decorative Corner Ornaments -->
+          <div class="absolute -top-6 -left-6 w-24 h-24 rounded-full bg-cranberry-600/20 blur-xl pointer-events-none"></div>
+          <div class="absolute -bottom-6 -right-6 w-28 h-28 rounded-full bg-gold-400/15 blur-xl pointer-events-none"></div>
+
+          <!-- Festive Tree SVG -->
+          <div class="mx-auto w-20 h-20 sm:w-24 sm:h-24 mb-4 flex items-center justify-center">
+            <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-lg">
+              <!-- Trunk -->
+              <rect x="43" y="78" width="14" height="14" rx="2" fill="#78350f"/>
+              <!-- Tree Tiers -->
+              <polygon points="50,12 22,42 78,42" fill="#15803d"/>
+              <polygon points="50,28 17,60 83,60" fill="#166534"/>
+              <polygon points="50,44 12,78 88,78" fill="#14532d"/>
+              <!-- Star -->
+              <polygon points="50,3 53,10 61,10 55,15 57,22 50,18 43,22 45,15 39,10 47,10" fill="#facc15"/>
+              <!-- Ornaments -->
+              <circle cx="42" cy="34" r="3.5" fill="#ef4444"/>
+              <circle cx="58" cy="36" r="3.5" fill="#38bdf8"/>
+              <circle cx="35" cy="52" r="4" fill="#facc15"/>
+              <circle cx="52" cy="50" r="3.5" fill="#ef4444"/>
+              <circle cx="66" cy="53" r="4" fill="#f472b6"/>
+              <circle cx="28" cy="69" r="4" fill="#38bdf8"/>
+              <circle cx="46" cy="68" r="4.5" fill="#facc15"/>
+              <circle cx="63" cy="70" r="4" fill="#ef4444"/>
+              <circle cx="75" cy="71" r="3.5" fill="#a78bfa"/>
+            </svg>
+          </div>
+
+          <h2 class="font-festive text-3xl sm:text-5xl font-black text-white mb-4 drop-shadow-md tracking-wide">
+            Christmas Trivia
+          </h2>
+
+          <p class="text-stone-200 text-base sm:text-lg max-w-md mx-auto leading-relaxed mb-7">
+            Test your festive knowledge across 20 fun holiday questions!
+          </p>
+
+          <button
+            id="start-btn"
+            type="button"
+            class="w-full sm:w-auto px-12 py-3.5 rounded-2xl bg-gradient-to-r from-cranberry-600 via-red-600 to-cranberry-700 hover:from-red-500 hover:to-cranberry-600 text-white font-extrabold text-lg sm:text-xl tracking-wide border-2 border-gold-300/70 shadow-[0_6px_25px_rgba(220,38,38,0.45)] hover:shadow-[0_8px_30px_rgba(250,204,21,0.4)] transform hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer"
+          >
+            Start
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== 2. QUIZ QUESTION SCREEN ==================== -->
+      <section id="quiz-screen" class="w-full hidden">
+        <!-- Progress & Score Header -->
+        <div class="mb-2.5 bg-pine-900/85 backdrop-blur-sm border border-gold-400/25 rounded-2xl px-3.5 py-2.5 shadow-lg">
+          <div class="flex items-center justify-between text-xs sm:text-sm font-bold mb-1.5">
+            <span id="question-counter" class="text-gold-300 tracking-wide">
+              Question 1 of 20
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-pine-950/80 border border-gold-400/30 text-stone-100">
+              <span>⭐ Score:</span>
+              <span id="live-score" class="text-gold-300">0</span>
+            </span>
+          </div>
+          <!-- Candy Cane Progress Bar -->
+          <div class="w-full h-2.5 bg-pine-950 rounded-full overflow-hidden border border-gold-400/20 p-0.5">
+            <div id="progress-bar" class="h-full candy-cane-bar rounded-full" style="width: 5%"></div>
+          </div>
+        </div>
+
+        <!-- Question Card -->
+        <div id="question-card" class="bg-gradient-to-b from-pine-800/95 to-pine-900/95 backdrop-blur-md border-2 border-gold-400/35 rounded-3xl p-4 sm:p-6 shadow-2xl">
+
+          <!-- Question Text -->
+          <h2 id="question-text" class="font-serifDisplay text-lg sm:text-xl md:text-2xl text-white font-bold leading-snug mb-4">
+            Question text appears here...
+          </h2>
+
+          <!-- Answer Variants Grid (2 on left, 2 on right; NO A/B/C/D letters) -->
+          <div id="options-container" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
+            <!-- Buttons injected dynamically via JS -->
+          </div>
+
+          <!-- Answer Explanation & Feedback Box (Hidden until user answers) -->
+          <div id="feedback-box" class="hidden mt-3.5 rounded-2xl p-3 sm:p-4 border-2 transition-all">
+            <div class="flex items-start gap-2.5">
+              <div id="feedback-icon" class="text-xl sm:text-2xl leading-none mt-0.5">🎄</div>
+              <div class="flex-1">
+                <h3 id="feedback-title" class="font-extrabold text-sm sm:text-base mb-0.5">
+                  Correct!
+                </h3>
+                <p id="feedback-note" class="text-xs sm:text-sm text-stone-100/95 leading-snug">
+                  Explanation note goes here.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Next Question / Finish Button (Hidden until user answers) -->
+          <div id="next-btn-wrapper" class="hidden mt-3.5 flex justify-end">
+            <button
+              id="next-btn"
+              type="button"
+              class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-gradient-to-r from-gold-500 to-amber-500 hover:from-gold-400 hover:to-amber-400 text-pine-950 font-extrabold text-sm sm:text-base shadow-lg hover:shadow-gold-400/30 transform hover:-translate-y-0.5 active:translate-y-0 transition-all flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span id="next-btn-text">Next Question</span>
+              <span>➔</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 3. FINAL RESULTS SCREEN ==================== -->
+      <section id="results-screen" class="w-full hidden animate-card-in">
+        <div class="bg-gradient-to-b from-pine-800/95 to-pine-900/95 backdrop-blur-md border-2 border-gold-400/45 rounded-3xl p-6 sm:p-10 shadow-2xl text-center">
+
+          <div id="result-badge-emoji" class="text-5xl sm:text-6xl mb-3 drop-shadow">🎅</div>
+
+          <span class="inline-block px-3.5 py-1 rounded-full bg-cranberry-700/90 border border-gold-400/40 text-gold-300 text-xs font-bold uppercase tracking-widest mb-3">
+            Quiz Complete!
+          </span>
+
+          <h2 id="result-rank-title" class="font-festive text-2xl sm:text-4xl font-black text-gold-300 mb-3 drop-shadow tracking-wide">
+            Santa's Chief Elf
+          </h2>
+
+          <p id="result-subtitle" class="text-stone-200 text-sm sm:text-base max-w-lg mx-auto mb-6">
+            Wonderful festive spirit! Here is how you did on the Christmas Trivia challenge.
+          </p>
+
+          <!-- Score Display Box -->
+          <div class="max-w-sm mx-auto bg-pine-950/75 border-2 border-gold-400/35 rounded-2xl p-5 mb-7 shadow-inner">
+            <div class="text-xs uppercase tracking-widest text-stone-400 font-bold mb-1">Final Score</div>
+            <div class="flex items-baseline justify-center gap-2">
+              <span id="final-score" class="font-serifDisplay text-5xl sm:text-6xl font-extrabold text-white">0</span>
+              <span class="text-2xl sm:text-3xl font-bold text-gold-400">/ 20</span>
+            </div>
+            <div id="final-percentage" class="mt-2 inline-block px-3 py-0.5 rounded-full bg-pine-800 text-gold-300 text-xs sm:text-sm font-bold">
+              0% Accuracy
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <button
+              id="restart-btn"
+              type="button"
+              class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-cranberry-600 via-red-600 to-cranberry-700 hover:from-red-500 hover:to-cranberry-600 text-white font-extrabold text-base sm:text-lg border-2 border-gold-300/70 shadow-lg hover:shadow-red-500/30 transform hover:-translate-y-0.5 transition-all cursor-pointer"
+            >
+              🔄 Play Again
+            </button>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Subtle Festive Footer -->
+    <footer class="mt-2.5 text-center text-xs sm:text-sm font-semibold text-cranberry-800">
+      Happy Holidays! 🎄
+    </footer>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * CHRISTMAS TRIVIA DATASET (20 Questions)
+     * ============================================================================
+     */
+    const TRIVIA_DATA = [
+      {
+        question: "Which popular Christmas decoration was originally made from a material that was once considered more valuable than gold?",
+        type: "multiple",
+        options: [
+          "Baubles (ёлочные шары)",
+          "Tinsel (мишура)",
+          "Garland",
+          "Christmas bells"
+        ],
+        correctAnswer: "Tinsel (мишура)",
+        note: "Tinsel was originally made from real silver, which gave it a beautiful reflective shine. Later, cheaper materials replaced silver."
+      },
+      {
+        question: "In which country was the first commercially produced Christmas card created?",
+        type: "multiple",
+        options: [
+          "Germany",
+          "France",
+          "England",
+          "The USA"
+        ],
+        correctAnswer: "England",
+        note: "The first commercial Christmas card was commissioned by Sir Henry Cole and designed by John Callcott Horsley in 1843."
+      },
+      {
+        question: "Which country gives the Christmas tree displayed in London's Trafalgar Square every year?",
+        type: "multiple",
+        options: [
+          "Denmark",
+          "Sweden",
+          "Finland",
+          "Norway"
+        ],
+        correctAnswer: "Norway",
+        note: "The tree is a gift from Oslo to London in recognition of Britain's support for Norway during World War II. This tradition dates back to 1947."
+      },
+      {
+        question: "In which country do people traditionally eat KFC for Christmas dinner?",
+        type: "multiple",
+        options: [
+          "South Korea",
+          "Japan",
+          "Thailand",
+          "Australia"
+        ],
+        correctAnswer: "Japan",
+        note: "A successful marketing campaign in the 1970s popularised fried chicken as a Christmas meal. Today, many families order their festive KFC meals weeks in advance."
+      },
+      {
+        question: "In which country is Christmas Eve traditionally associated with roller skating to church?",
+        type: "multiple",
+        options: [
+          "Brazil",
+          "Mexico",
+          "Venezuela",
+          "Colombia"
+        ],
+        correctAnswer: "Venezuela",
+        note: "In Caracas, a popular Christmas tradition involves roller skating to early morning church services. Some streets have even been closed to traffic to make the journey safer."
+      },
+      {
+        question: "What is the name of the Icelandic Christmas characters who visit children during the 13 nights before Christmas?",
+        type: "multiple",
+        options: [
+          "Snow Trolls",
+          "Yule Lads",
+          "Winter Elves",
+          "Christmas Gnomes"
+        ],
+        correctAnswer: "Yule Lads",
+        note: "There are 13 of them, and each has a different personality and mischievous habit. Children leave shoes on windowsills, hoping to receive small gifts from the well-behaved characters."
+      },
+      {
+        question: "In which country do some people decorate banana and mango trees instead of traditional fir trees at Christmas?",
+        type: "multiple",
+        options: [
+          "India",
+          "Canada",
+          "Norway",
+          "Poland"
+        ],
+        correctAnswer: "India",
+        note: "In some parts of India, particularly in regions where these trees are common, people decorate banana and mango trees as part of their Christmas celebrations."
+      },
+      {
+        question: "What animal is represented by the giant straw figure erected in Sweden each Christmas?",
+        type: "multiple",
+        options: [
+          "A reindeer",
+          "A polar bear",
+          "A goat",
+          "A horse"
+        ],
+        correctAnswer: "A goat",
+        note: "The Gävle Goat is a giant straw Christmas decoration erected annually in the Swedish city of Gävle. It has become internationally famous because of repeated vandalism and attempts to set it on fire."
+      },
+      {
+        question: "Jingle Bells was originally written for Thanksgiving rather than Christmas.",
+        type: "boolean",
+        options: [
+          "True",
+          "False"
+        ],
+        correctAnswer: "True",
+        note: "James Lord Pierpont published the song in 1857 under the title One Horse Open Sleigh. It was associated with Thanksgiving celebrations before becoming a Christmas favourite."
+      },
+      {
+        question: "In Home Alone, where are the McCallisters travelling when they accidentally leave Kevin behind?",
+        type: "multiple",
+        options: [
+          "London",
+          "Rome",
+          "Paris",
+          "New York"
+        ],
+        correctAnswer: "Paris",
+        note: "The family is travelling to Paris for Christmas when they accidentally leave Kevin at home. The film became one of the most iconic Christmas comedies of all time."
+      },
+      {
+        question: "Which English leader famously banned Christmas celebrations in the 17th century?",
+        type: "multiple",
+        options: [
+          "Henry VIII",
+          "Oliver Cromwell",
+          "Charles I",
+          "Richard III"
+        ],
+        correctAnswer: "Oliver Cromwell",
+        note: "During the 1640s, the Puritan-controlled Parliament banned Christmas celebrations in England because they considered them too extravagant and associated with excessive drinking and feasting."
+      },
+      {
+        question: "What was the original purpose of mistletoe in ancient European traditions?",
+        type: "multiple",
+        options: [
+          "To decorate soldiers' weapons",
+          "To protect homes from storms",
+          "To symbolise fertility and good fortune",
+          "To predict the weather"
+        ],
+        correctAnswer: "To symbolise fertility and good fortune",
+        note: "Mistletoe was considered a sacred plant in several ancient European cultures. Its association with kissing developed much later, particularly in Britain."
+      },
+      {
+        question: "Which country is generally credited with popularising the decorated Christmas tree tradition?",
+        type: "multiple",
+        options: [
+          "Germany",
+          "France",
+          "Italy",
+          "England"
+        ],
+        correctAnswer: "Germany",
+        note: "The tradition of decorating evergreen trees became popular in German-speaking regions centuries ago. It later spread across Europe and became fashionable in Britain during the Victorian era."
+      },
+      {
+        question: "The first artificial Christmas trees were made using dyed goose feathers.",
+        type: "boolean",
+        options: [
+          "True",
+          "False"
+        ],
+        correctAnswer: "True",
+        note: "In 19th-century Germany, people made artificial Christmas trees from dyed goose feathers attached to wire branches. They were partly developed as an alternative to cutting down natural trees."
+      },
+      {
+        question: "Coca-Cola invented the red-and-white Santa Claus outfit.",
+        type: "boolean",
+        options: [
+          "True",
+          "False"
+        ],
+        correctAnswer: "False",
+        note: "Santa Claus had been depicted wearing red clothing long before Coca-Cola's famous advertising campaigns. However, the company's illustrations from the 1930s helped popularise the familiar modern image of Santa."
+      },
+      {
+        question: "What do people traditionally exchange on Christmas Eve in Iceland?",
+        type: "multiple",
+        options: [
+          "Handmade decorations",
+          "Books",
+          "Christmas jumpers",
+          "Homemade sweets"
+        ],
+        correctAnswer: "Books",
+        note: "This tradition is called Jólabókaflóð, meaning the Christmas Book Flood. Families and friends exchange books on Christmas Eve and often spend the evening reading and enjoying chocolate."
+      },
+      {
+        question: "Who composed the famous Christmas ballet The Nutcracker?",
+        type: "multiple",
+        options: [
+          "Rimsky-Korsakov",
+          "Mussorgsky",
+          "Rachmaninoff",
+          "Tchaikovsky"
+        ],
+        correctAnswer: "Tchaikovsky",
+        note: "Tchaikovsky composed the ballet, which premiered in 1892. It tells the story of a young girl whose Christmas toy comes to life and takes her on a magical adventure."
+      },
+      {
+        question: "What is the traditional name for the day after Christmas in the UK and several Commonwealth countries?",
+        type: "multiple",
+        options: [
+          "St Stephen's Day",
+          "Boxing Day",
+          "Winter Day",
+          "Giving Day"
+        ],
+        correctAnswer: "Boxing Day",
+        note: "Celebrated on 26 December, Boxing Day is traditionally associated with giving gifts or money to servants and people in need. Today, it is also known for sporting events and major sales."
+      },
+      {
+        question: "What horned, demon-like creature from Alpine folklore punishes naughty children during the Christmas season, often accompanying Saint Nicholas?",
+        type: "multiple",
+        options: [
+          "Belsnickel",
+          "Krampus",
+          "Grýla",
+          "Black Peter"
+        ],
+        correctAnswer: "Krampus",
+        note: "Krampus is a frightening creature from Alpine folklore who punishes naughty children, while Saint Nicholas rewards the well-behaved ones. In some European towns, people celebrate with Krampus parades featuring elaborate costumes and terrifying masks."
+      },
+      {
+        question: "In Australia, Christmas takes place during the summer, so some people celebrate it with barbecues and beach visits.",
+        type: "boolean",
+        options: [
+          "True",
+          "False"
+        ],
+        correctAnswer: "True",
+        note: "December is a summer month in the Southern Hemisphere, and outdoor Christmas celebrations are common in Australia."
+      }
+    ];
+
+    /**
+     * ============================================================================
+     * APPLICATION STATE & DOM REFERENCES
+     * ============================================================================
+     */
+    let shuffledQuestions = [];
+    let currentQuestionIndex = 0;
+    let score = 0;
+    let hasAnsweredCurrent = false;
+
+    const startScreen = document.getElementById('start-screen');
+    const quizScreen = document.getElementById('quiz-screen');
+    const resultsScreen = document.getElementById('results-screen');
+
+    const startBtn = document.getElementById('start-btn');
+    const restartBtn = document.getElementById('restart-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const nextBtnWrapper = document.getElementById('next-btn-wrapper');
+    const nextBtnText = document.getElementById('next-btn-text');
+
+    const questionCounter = document.getElementById('question-counter');
+    const liveScore = document.getElementById('live-score');
+    const progressBar = document.getElementById('progress-bar');
+    const questionCard = document.getElementById('question-card');
+    const questionText = document.getElementById('question-text');
+    const optionsContainer = document.getElementById('options-container');
+
+    const feedbackBox = document.getElementById('feedback-box');
+    const feedbackIcon = document.getElementById('feedback-icon');
+    const feedbackTitle = document.getElementById('feedback-title');
+    const feedbackNote = document.getElementById('feedback-note');
+
+    /**
+     * Fisher-Yates (Knuth) Unbiased Array Shuffle
+     */
+    function shuffleArray(array) {
+      const copy = [...array];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    /**
+     * Initialize or Restart the Quiz with Shuffled Questions and Shuffled Answers
+     */
+    function startQuiz() {
+      shuffledQuestions = shuffleArray(TRIVIA_DATA).map((item) => ({
+        ...item,
+        shuffledOptions: shuffleArray(item.options)
+      }));
+
+      currentQuestionIndex = 0;
+      score = 0;
+      hasAnsweredCurrent = false;
+
+      liveScore.textContent = '0';
+
+      startScreen.classList.add('hidden');
+      resultsScreen.classList.add('hidden');
+      quizScreen.classList.remove('hidden');
+
+      renderCurrentQuestion();
+    }
+
+    /**
+     * Render the Current Question and Answer Variants
+     */
+    function renderCurrentQuestion() {
+      hasAnsweredCurrent = false;
+      const currentQ = shuffledQuestions[currentQuestionIndex];
+      const total = shuffledQuestions.length;
+
+      // Re-trigger card entrance animation
+      questionCard.classList.remove('animate-card-in');
+      void questionCard.offsetWidth;
+      questionCard.classList.add('animate-card-in');
+
+      // Update progress header
+      questionCounter.textContent = `Question ${currentQuestionIndex + 1} of ${total}`;
+      const progressPct = ((currentQuestionIndex + 1) / total) * 100;
+      progressBar.style.width = `${progressPct}%`;
+
+      // Update options layout & question text
+      optionsContainer.className = 'grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3';
+      questionText.textContent = currentQ.question;
+
+      // Hide feedback and next button until answered
+      feedbackBox.classList.add('hidden');
+      nextBtnWrapper.classList.add('hidden');
+
+      // Clear and populate option buttons (no A/B/C/D letters)
+      optionsContainer.innerHTML = '';
+
+      currentQ.shuffledOptions.forEach((optionText) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.option = optionText;
+        btn.className = [
+          'option-btn w-full text-left px-4 py-3 rounded-2xl',
+          'bg-pine-950/70 hover:bg-pine-700/80',
+          'border-2 border-gold-400/30 hover:border-gold-300',
+          'text-stone-100 font-bold text-sm sm:text-base',
+          'shadow-md hover:shadow-lg transform hover:-translate-y-0.5 active:translate-y-0',
+          'transition-all duration-150 flex items-center justify-between gap-2.5 cursor-pointer'
+        ].join(' ');
+
+        const leftGroup = document.createElement('div');
+        leftGroup.className = 'flex items-center gap-2.5';
+
+        const flakeSpan = document.createElement('span');
+        flakeSpan.textContent = '❄️';
+        flakeSpan.className = 'text-sm sm:text-base shrink-0 opacity-85';
+
+        const labelSpan = document.createElement('span');
+        labelSpan.textContent = optionText;
+        labelSpan.className = 'leading-snug';
+
+        leftGroup.appendChild(flakeSpan);
+        leftGroup.appendChild(labelSpan);
+
+        const statusIcon = document.createElement('span');
+        statusIcon.className = 'status-icon text-lg shrink-0';
+
+        btn.appendChild(leftGroup);
+        btn.appendChild(statusIcon);
+
+        btn.addEventListener('click', () => handleAnswerSelection(optionText, btn));
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    /**
+     * Handle Student Clicking an Answer Variant
+     */
+    function handleAnswerSelection(selectedOption, clickedBtn) {
+      if (hasAnsweredCurrent) return;
+      hasAnsweredCurrent = true;
+
+      const currentQ = shuffledQuestions[currentQuestionIndex];
+      const isCorrect = selectedOption === currentQ.correctAnswer;
+
+      if (isCorrect) {
+        score++;
+        liveScore.textContent = String(score);
+      }
+
+      // Style all buttons to reveal correct vs incorrect choices
+      const allButtons = optionsContainer.querySelectorAll('.option-btn');
+      allButtons.forEach((btn) => {
+        btn.disabled = true;
+        btn.classList.remove(
+          'hover:bg-pine-700/80',
+          'hover:border-gold-300',
+          'hover:-translate-y-0.5',
+          'cursor-pointer'
+        );
+        btn.classList.add('cursor-default');
+
+        const optValue = btn.dataset.option;
+        const iconSpan = btn.querySelector('.status-icon');
+
+        if (optValue === currentQ.correctAnswer) {
+          btn.classList.remove('bg-pine-950/70', 'border-gold-400/30');
+          btn.classList.add(
+            'bg-emerald-800/90',
+            'border-emerald-400',
+            'text-white',
+            'shadow-[0_0_20px_rgba(16,185,129,0.3)]'
+          );
+          iconSpan.textContent = '✅';
+        } else if (btn === clickedBtn && !isCorrect) {
+          btn.classList.remove('bg-pine-950/70', 'border-gold-400/30');
+          btn.classList.add(
+            'bg-cranberry-800/90',
+            'border-red-400',
+            'text-white',
+            'shadow-[0_0_20px_rgba(239,68,68,0.3)]'
+          );
+          iconSpan.textContent = '❌';
+        } else {
+          btn.classList.add('opacity-55');
+        }
+      });
+
+      // Populate and display feedback notes
+      feedbackBox.classList.remove(
+        'hidden',
+        'bg-emerald-950/80',
+        'border-emerald-400/60',
+        'bg-cranberry-950/80',
+        'border-red-400/60'
+      );
+
+      if (isCorrect) {
+        feedbackBox.classList.add('bg-emerald-950/80', 'border-emerald-400/60');
+        feedbackIcon.textContent = '🎁';
+        feedbackTitle.textContent = 'Correct!';
+        feedbackTitle.className = 'font-extrabold text-sm sm:text-base mb-0.5 text-emerald-300';
+      } else {
+        feedbackBox.classList.add('bg-cranberry-950/80', 'border-red-400/60');
+        feedbackIcon.textContent = '❄️';
+        feedbackTitle.textContent = `Not quite — Correct answer: ${currentQ.correctAnswer}`;
+        feedbackTitle.className = 'font-extrabold text-sm sm:text-base mb-0.5 text-red-300';
+      }
+
+      feedbackNote.textContent = currentQ.note;
+
+      // Update Next button label on final question
+      if (currentQuestionIndex === shuffledQuestions.length - 1) {
+        nextBtnText.textContent = 'See Final Results';
+      } else {
+        nextBtnText.textContent = 'Next Question';
+      }
+
+      nextBtnWrapper.classList.remove('hidden');
+    }
+
+    /**
+     * Advance to the Next Question or Show Final Results
+     */
+    function handleNextQuestion() {
+      if (currentQuestionIndex < shuffledQuestions.length - 1) {
+        currentQuestionIndex++;
+        renderCurrentQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    /**
+     * Render the Final Score Screen
+     */
+    function showResults() {
+      quizScreen.classList.add('hidden');
+      resultsScreen.classList.remove('hidden');
+
+      const total = shuffledQuestions.length;
+      const percentage = Math.round((score / total) * 100);
+
+      document.getElementById('final-score').textContent = String(score);
+      document.getElementById('final-percentage').textContent = `${percentage}% Accuracy`;
+
+      const badgeEmoji = document.getElementById('result-badge-emoji');
+      const rankTitle = document.getElementById('result-rank-title');
+      const subtitle = document.getElementById('result-subtitle');
+
+      if (percentage >= 90) {
+        badgeEmoji.textContent = '🎅';
+        rankTitle.textContent = "Santa's Chief Elf";
+        subtitle.textContent = "Outstanding! You know almost every Christmas secret in the North Pole.";
+      } else if (percentage >= 70) {
+        badgeEmoji.textContent = '🦌';
+        rankTitle.textContent = 'Reindeer Navigator';
+        subtitle.textContent = "Great job! Your holiday knowledge shines as bright as Rudolph's nose.";
+      } else if (percentage >= 50) {
+        badgeEmoji.textContent = '⛄';
+        rankTitle.textContent = 'Festive Snowman';
+        subtitle.textContent = "Nice effort! You picked up plenty of fun holiday facts along the way.";
+      } else {
+        badgeEmoji.textContent = '🎄';
+        rankTitle.textContent = 'Holiday Apprentice';
+        subtitle.textContent = "A great warm-up for the holidays! Play again to beat your score.";
+      }
+    }
+
+    /**
+     * ============================================================================
+     * GENTLE FALLING SNOWFLAKES ANIMATION (Canvas)
+     * ============================================================================
+     */
+    function initSnowfall() {
+      const canvas = document.getElementById('snow-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const flakeCount = Math.min(85, Math.floor((width * height) / 16000));
+      const flakes = Array.from({ length: flakeCount }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 5 + 3.5,
+        speedY: Math.random() * 0.75 + 0.35,
+        drift: Math.random() * 0.6 - 0.3,
+        rotation: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.02,
+        opacity: Math.random() * 0.45 + 0.35
+      }));
+
+      function drawSnowflakeShape(x, y, radius, rotation, opacity) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rotation);
+        ctx.strokeStyle = `rgba(148, 187, 233, ${opacity})`;
+        ctx.lineWidth = 1.4;
+        ctx.lineCap = 'round';
+
+        for (let i = 0; i < 6; i++) {
+          ctx.rotate(Math.PI / 3);
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(0, -radius);
+          ctx.moveTo(0, -radius * 0.55);
+          ctx.lineTo(radius * 0.3, -radius * 0.8);
+          ctx.moveTo(0, -radius * 0.55);
+          ctx.lineTo(-radius * 0.3, -radius * 0.8);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function drawSnow() {
+        ctx.clearRect(0, 0, width, height);
+        for (const flake of flakes) {
+          drawSnowflakeShape(flake.x, flake.y, flake.r, flake.rotation, flake.opacity);
+
+          flake.y += flake.speedY;
+          flake.x += flake.drift;
+          flake.rotation += flake.spin;
+
+          if (flake.y > height + 10) {
+            flake.y = -10;
+            flake.x = Math.random() * width;
+          }
+          if (flake.x > width + 10) flake.x = -10;
+          if (flake.x < -10) flake.x = width + 10;
+        }
+        requestAnimationFrame(drawSnow);
+      }
+
+      drawSnow();
+    }
+
+    // Event Listeners & Initialization
+    startBtn.addEventListener('click', startQuiz);
+    restartBtn.addEventListener('click', startQuiz);
+    nextBtn.addEventListener('click', handleNextQuestion);
+
+    window.addEventListener('load', () => {
+      initSnowfall();
+    });
+  </script>
+</body>
+</html>
